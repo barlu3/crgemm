@@ -1,0 +1,195 @@
+
+=== K=4096 M=1 N=4096  (B codes 8.4 MB) ===
+  tune  mem-only             NR=1: 37.6 ns/out
+  tune  mem-only             NR=2: 21.7 ns/out
+  tune  mem-only             NR=4: 18.9 ns/out
+  tune  mem-only             NR=8: 20.1 ns/out
+  tune  decode-only          NR=1: 42.4 ns/out
+  tune  decode-only          NR=2: 37.1 ns/out
+  tune  decode-only          NR=4: 37.4 ns/out
+  tune  decode-only          NR=8: 37.5 ns/out
+  tune  dec+sdot(int32 add)  NR=1: 53.1 ns/out
+  tune  dec+sdot(int32 add)  NR=2: 52.3 ns/out
+  tune  dec+sdot(int32 add)  NR=4: 52.6 ns/out
+  tune  dec+sdot(int32 add)  NR=8: 52.3 ns/out
+  check A fp32           NR=1: 994/4096 bit-equal (mismatch 75.732%, max ulp 804)
+  tune  A fp32               NR=1: 84.4 ns/out
+  check A fp32           NR=2: 994/4096 bit-equal (mismatch 75.732%, max ulp 804)
+  tune  A fp32               NR=2: 61.4 ns/out
+  check A fp32           NR=4: 994/4096 bit-equal (mismatch 75.732%, max ulp 804)
+  tune  A fp32               NR=4: 60.2 ns/out
+  check A fp32           NR=8: 994/4096 bit-equal (mismatch 75.732%, max ulp 804)
+  tune  A fp32               NR=8: 60.2 ns/out
+  check B int64 shl      NR=1: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B int64 shl          NR=1: 92.3 ns/out
+  check B int64 shl      NR=2: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B int64 shl          NR=2: 92.2 ns/out
+  check B int64 shl      NR=4: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B int64 shl          NR=4: 91.6 ns/out
+  check B int64 shl      NR=8: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B int64 shl          NR=8: 91.7 ns/out
+  check B2 int64 smlal   NR=1: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B2 int64 smlal       NR=1: 82.9 ns/out
+  check B2 int64 smlal   NR=2: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B2 int64 smlal       NR=2: 64.1 ns/out
+  check B2 int64 smlal   NR=4: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B2 int64 smlal       NR=4: 62.9 ns/out
+  check B2 int64 smlal   NR=8: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B2 int64 smlal       NR=8: 62.6 ns/out
+  check C fp64           NR=1: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  C fp64               NR=1: 100.8 ns/out
+  check C fp64           NR=2: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  C fp64               NR=2: 82.6 ns/out
+  check C fp64           NR=4: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  C fp64               NR=4: 82.5 ns/out
+  check C fp64           NR=8: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  C fp64               NR=8: 82.7 ns/out
+  variant                NR  median ns/out   min..max        GMAC/s(med)  GB/s(B codes+scales,med)  runs=11
+  A fp32                 4       60.2          60.0..    62.3     68.09        36.2
+  B int64 shl            4       91.7          91.6..    94.2     44.68        23.7
+  C fp64                 4       82.6          82.5..    84.7     49.59        26.3
+  B2 int64 smlal         8       62.8          62.7..    63.0     65.22        34.6
+  dec+sdot(int32 add)    8       52.3          52.3..    53.7     78.30        41.6
+  decode-only            2       37.2          37.2..    37.4    110.10        58.5
+  mem-only               4       19.0          18.9..    19.6    215.65       114.6
+
+=== K=4096 M=8 N=4096  (B codes 8.4 MB) ===
+  tune  mem-only             NR=1: 4.7 ns/out
+  tune  mem-only             NR=2: 2.7 ns/out
+  tune  mem-only             NR=4: 2.4 ns/out
+  tune  decode-only          NR=1: 5.3 ns/out
+  tune  decode-only          NR=2: 4.6 ns/out
+  tune  decode-only          NR=4: 4.7 ns/out
+  tune  dec+sdot(int32 add)  NR=1: 27.3 ns/out
+  tune  dec+sdot(int32 add)  NR=2: 26.8 ns/out
+  tune  dec+sdot(int32 add)  NR=4: 53.2 ns/out
+  check A fp32           NR=1: 7967/32768 bit-equal (mismatch 75.687%, max ulp 30704)
+  tune  A fp32               NR=1: 47.9 ns/out
+  check A fp32           NR=2: 7967/32768 bit-equal (mismatch 75.687%, max ulp 30704)
+  tune  A fp32               NR=2: 34.6 ns/out
+  check A fp32           NR=4: 7967/32768 bit-equal (mismatch 75.687%, max ulp 30704)
+  tune  A fp32               NR=4: 38.9 ns/out
+  check B int64 shl      NR=1: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B int64 shl          NR=1: 66.4 ns/out
+  check B int64 shl      NR=2: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B int64 shl          NR=2: 75.9 ns/out
+  check B int64 shl      NR=4: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B int64 shl          NR=4: 68.4 ns/out
+  check B2 int64 smlal   NR=1: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B2 int64 smlal       NR=1: 49.9 ns/out
+  check B2 int64 smlal   NR=2: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B2 int64 smlal       NR=2: 45.6 ns/out
+  check B2 int64 smlal   NR=4: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B2 int64 smlal       NR=4: 57.4 ns/out
+  check C fp64           NR=1: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  C fp64               NR=1: 57.0 ns/out
+  check C fp64           NR=2: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  C fp64               NR=2: 64.8 ns/out
+  check C fp64           NR=4: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  C fp64               NR=4: 57.8 ns/out
+  variant                NR  median ns/out   min..max        GMAC/s(med)  GB/s(B codes+scales,med)  runs=11
+  A fp32                 2       34.6          34.6..    34.9    118.26         7.9
+  B int64 shl            1       66.5          66.4..    66.7     61.60         4.1
+  C fp64                 1       57.1          57.0..    57.5     71.77         4.8
+  B2 int64 smlal         2       45.6          45.6..    46.2     89.74         6.0
+  dec+sdot(int32 add)    2       26.8          26.8..    27.2    152.67        10.1
+  decode-only            2        4.7           4.6..     4.7    880.78        58.5
+  mem-only               4        2.4           2.4..     2.4   1723.57       114.5
+
+=== K=11008 M=1 N=4096  (B codes 22.5 MB) ===
+  tune  mem-only             NR=1: 142.0 ns/out
+  tune  mem-only             NR=2: 76.0 ns/out
+  tune  mem-only             NR=4: 51.3 ns/out
+  tune  mem-only             NR=8: 58.3 ns/out
+  tune  decode-only          NR=1: 142.9 ns/out
+  tune  decode-only          NR=2: 99.8 ns/out
+  tune  decode-only          NR=4: 101.3 ns/out
+  tune  decode-only          NR=8: 108.2 ns/out
+  tune  dec+sdot(int32 add)  NR=1: 151.4 ns/out
+  tune  dec+sdot(int32 add)  NR=2: 140.3 ns/out
+  tune  dec+sdot(int32 add)  NR=4: 142.7 ns/out
+  tune  dec+sdot(int32 add)  NR=8: 145.6 ns/out
+  check A fp32           NR=1: 628/4096 bit-equal (mismatch 84.668%, max ulp 291232)
+  tune  A fp32               NR=1: 263.6 ns/out
+  check A fp32           NR=2: 628/4096 bit-equal (mismatch 84.668%, max ulp 291232)
+  tune  A fp32               NR=2: 161.6 ns/out
+  check A fp32           NR=4: 628/4096 bit-equal (mismatch 84.668%, max ulp 291232)
+  tune  A fp32               NR=4: 164.4 ns/out
+  check A fp32           NR=8: 628/4096 bit-equal (mismatch 84.668%, max ulp 291232)
+  tune  A fp32               NR=8: 172.0 ns/out
+  check B int64 shl      NR=1: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B int64 shl          NR=1: 249.7 ns/out
+  check B int64 shl      NR=2: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B int64 shl          NR=2: 246.0 ns/out
+  check B int64 shl      NR=4: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B int64 shl          NR=4: 247.5 ns/out
+  check B int64 shl      NR=8: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B int64 shl          NR=8: 249.4 ns/out
+  check B2 int64 smlal   NR=1: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B2 int64 smlal       NR=1: 240.3 ns/out
+  check B2 int64 smlal   NR=2: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B2 int64 smlal       NR=2: 169.0 ns/out
+  check B2 int64 smlal   NR=4: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B2 int64 smlal       NR=4: 173.1 ns/out
+  check B2 int64 smlal   NR=8: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B2 int64 smlal       NR=8: 172.3 ns/out
+  check C fp64           NR=1: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  C fp64               NR=1: 289.7 ns/out
+  check C fp64           NR=2: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  C fp64               NR=2: 221.3 ns/out
+  check C fp64           NR=4: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  C fp64               NR=4: 222.5 ns/out
+  check C fp64           NR=8: 4096/4096 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  C fp64               NR=8: 223.6 ns/out
+  variant                NR  median ns/out   min..max        GMAC/s(med)  GB/s(B codes+scales,med)  runs=11
+  A fp32                 2      162.1         161.7..   167.3     67.91        36.1
+  B int64 shl            2      246.8         246.4..   251.4     44.61        23.7
+  C fp64                 2      221.1         220.8..   221.4     49.79        26.5
+  B2 int64 smlal         2      169.3         168.8..   173.3     65.00        34.5
+  dec+sdot(int32 add)    2      140.6         140.3..   140.7     78.30        41.6
+  decode-only            2       99.8          99.7..   100.1    110.27        58.6
+  mem-only               4       51.7          51.3..    52.1    212.79       113.0
+
+=== K=11008 M=8 N=4096  (B codes 22.5 MB) ===
+  tune  mem-only             NR=1: 17.8 ns/out
+  tune  mem-only             NR=2: 9.3 ns/out
+  tune  mem-only             NR=4: 6.4 ns/out
+  tune  decode-only          NR=1: 17.9 ns/out
+  tune  decode-only          NR=2: 12.5 ns/out
+  tune  decode-only          NR=4: 12.5 ns/out
+  tune  dec+sdot(int32 add)  NR=1: 72.2 ns/out
+  tune  dec+sdot(int32 add)  NR=2: 71.8 ns/out
+  tune  dec+sdot(int32 add)  NR=4: 142.4 ns/out
+  check A fp32           NR=1: 4744/32768 bit-equal (mismatch 85.522%, max ulp 35712)
+  tune  A fp32               NR=1: 126.8 ns/out
+  check A fp32           NR=2: 4744/32768 bit-equal (mismatch 85.522%, max ulp 35712)
+  tune  A fp32               NR=2: 92.5 ns/out
+  check A fp32           NR=4: 4744/32768 bit-equal (mismatch 85.522%, max ulp 35712)
+  tune  A fp32               NR=4: 105.8 ns/out
+  check B int64 shl      NR=1: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B int64 shl          NR=1: 177.5 ns/out
+  check B int64 shl      NR=2: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B int64 shl          NR=2: 210.7 ns/out
+  check B int64 shl      NR=4: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B int64 shl          NR=4: 190.2 ns/out
+  check B2 int64 smlal   NR=1: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B2 int64 smlal       NR=1: 134.1 ns/out
+  check B2 int64 smlal   NR=2: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B2 int64 smlal       NR=2: 120.6 ns/out
+  check B2 int64 smlal   NR=4: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  B2 int64 smlal       NR=4: 153.8 ns/out
+  check C fp64           NR=1: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  C fp64               NR=1: 164.5 ns/out
+  check C fp64           NR=2: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  C fp64               NR=2: 178.7 ns/out
+  check C fp64           NR=4: 32768/32768 bit-equal (mismatch 0.000%, max ulp 0)
+  tune  C fp64               NR=4: 165.9 ns/out
+  variant                NR  median ns/out   min..max        GMAC/s(med)  GB/s(B codes+scales,med)  runs=11
+  A fp32                 2       95.4          93.2..   108.2    115.44         7.7
+  B int64 shl            1      180.8         177.4..   188.0     60.89         4.0
+  C fp64                 1      153.6         152.7..   156.4     71.69         4.8
+  B2 int64 smlal         2      122.6         120.7..   131.6     89.79         6.0
+  dec+sdot(int32 add)    2       72.2          71.8..    77.5    152.46        10.1
+  decode-only            2       12.5          12.5..    13.5    878.82        58.4
+  mem-only               4        6.5           6.5..     7.0   1692.55       112.4
+sink -2.02152e+08
